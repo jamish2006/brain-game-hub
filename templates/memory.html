@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Game</title>
+</head>
+<body>
+
+<h2>🧠 Memory Game</h2>
+
+<div id="grid" style="display:grid;grid-template-columns:repeat(4,100px);gap:10px;justify-content:center;"></div>
+
+<script>
+let numbers = [1,1,2,2,3,3,4,4];
+numbers.sort(() => 0.5 - Math.random());
+
+let first = null;
+let second = null;
+let lock = false;
+
+const grid = document.getElementById("grid");
+
+numbers.forEach(num => {
+    let card = document.createElement("div");
+    card.style.width = "100px";
+    card.style.height = "100px";
+    card.style.background = "blue";
+    card.style.color = "white";
+    card.style.fontSize = "30px";
+    card.style.display = "flex";
+    card.style.alignItems = "center";
+    card.style.justifyContent = "center";
+    card.style.cursor = "pointer";
+
+    card.innerText = "?";
+
+    card.onclick = function() {
+        if (lock || card.innerText !== "?") return;
+
+        card.innerText = num;
+
+        if (!first) {
+            first = card;
+        } else {
+            second = card;
+            lock = true;
+
+            if (first.innerText === second.innerText) {
+                first = null;
+                second = null;
+                lock = false;
+            } else {
+                setTimeout(() => {
+                    first.innerText = "?";
+                    second.innerText = "?";
+                    first = null;
+                    second = null;
+                    lock = false;
+                }, 800);
+            }
+        }
+    };
+
+    grid.appendChild(card);
+});
+</script>
+
+</body>
+</html>

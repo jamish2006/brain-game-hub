@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reaction Game</title>
+</head>
+<body>
+
+<h2>⚡ Reaction Game</h2>
+
+<div id="box" style="width:200px;height:200px;background:red;margin:auto;"></div>
+
+<p id="result"></p>
+
+<script>
+let startTime;
+
+setTimeout(() => {
+    document.getElementById("box").style.background = "green";
+    startTime = new Date().getTime();
+}, Math.random() * 3000);
+
+document.getElementById("box").onclick = function() {
+    let endTime = new Date().getTime();
+    let reactionTime = (endTime - startTime)/1000;
+    document.getElementById("result").innerText = "Reaction Time: " + reactionTime + " sec";
+};
+</script>
+
+</body>
+</html>
